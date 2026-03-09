@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.compose_function_77530.entities.Review
 import com.example.compose_function_77530.ui.theme.ComposeFunction77530Theme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.Alignment
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,7 +47,11 @@ fun ReviewForm(modifier: Modifier = Modifier) {
     var staff by remember { mutableStateOf("") }
     var score by remember { mutableStateOf<Double?>(null) }
 
-    Column(modifier = modifier) {  // <-- modifier here
+    Column(
+        modifier = modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
 
         TextField(
             value = email,
